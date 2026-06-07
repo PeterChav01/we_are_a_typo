@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>We Are a Typo — The True Scale of the Universe</title>
+
+  <!-- Google Fonts — mismas que Fermi para consistencia de marca -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Canvas global de partículas — PRIMER elemento -->
+  <!-- A diferencia del Fermi, este canvas tiene partículas
+       que reaccionan al cursor (efecto gravitacional) -->
+  <canvas id="bg-particles"></canvas>
+
+  <!-- Barra de progreso de scroll -->
+  <div id="scroll-progress"></div>
+
+  <!-- Navegación lateral -->
+  <nav id="main-nav">
+    <a href="#title-screen"  class="nav-dot" data-label="Home"></a>
+    <a href="#scale-intro"   class="nav-dot" data-label="You Are Here"></a>
+    <a href="#the-numbers"   class="nav-dot" data-label="The Numbers"></a>
+    <a href="#transition"    class="nav-dot" data-label="Beyond Size"></a>
+    <a href="#kardashev"     class="nav-dot" data-label="Kardashev Scale"></a>
+    <a href="#anomalies"     class="nav-dot" data-label="The Anomalies"></a>
+    <a href="#dark-universe" class="nav-dot" data-label="The 5%"></a>
+    <a href="#beyond"        class="nav-dot" data-label="Beyond the Horizon"></a>
+    <a href="#closing"       class="nav-dot" data-label="We Are a Typo"></a>
+  </nav>
+
+  <!-- Cursor personalizado — partícula gravitacional dorada -->
+  <div id="custom-cursor">
+    <div class="cursor-core"></div>
+    <div class="cursor-ring"></div>
+    <div class="cursor-halo"></div>
+  </div>
+  <div id="cursor-trail"></div>
+
+  <!-- Audio ambiental -->
+  <audio id="bg-audio" loop>
+    <source src="assets/audio/ambient.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Botón de audio -->
+  <button id="audio-toggle" aria-label="Toggle music">
+    <span id="audio-icon">♪</span>
+    <span id="audio-label">music off</span>
+  </button>
+
+  <!-- ============================================================
+       CONTENEDOR PRINCIPAL — Locomotive Scroll lo controla
+  ============================================================ -->
+    
+    <div id="main-container" data-scroll-container>
+
+        <!-- ==================== SECCIÓN 0: TITLE ==================== -->
+        <!-- Fondo transparente — partículas visibles detrás -->
+        <section id="title-screen" class="section transparent-section">
+          <div class="title-content">
+
+            <!-- Subtítulo aparece primero, pequeño -->
+            <p class="title-course">English Language Course — Topic #2</p>
+
+            <!-- Título principal — letras aparecen una por una -->
+            <h1 class="main-title">
+              <!-- Cada letra es un span para animación individual -->
+              <!-- GSAP las animará en secuencia -->
+              <span class="title-word" id="word-we">We</span>
+              <span class="title-space"> </span>
+              <span class="title-word" id="word-are">Are</span>
+              <span class="title-space"> </span>
+              <span class="title-word" id="word-a">a</span>
+              <span class="title-space"> </span>
+              <!-- "Typo" es especial — tendrá el efecto de subrayado rojo -->
+              <span class="title-word title-typo" id="word-typo">Typo</span>
+            </h1>
+
+            <p class="title-tagline">The True Scale of the Universe</p>
+            <div class="title-divider"></div>
+            <p class="title-scroll-hint">scroll to begin</p>
+
+          </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 1: SCALE INTRO ==================== -->
+        <!-- Sección de zoom cinematográfico — Estilo A -->
+        <!-- Cada .zoom-step es una escala distinta -->
+        <section id="scale-intro" class="section transparent-section">
+          <div class="content">
+            <h2>You Are Here</h2>
+
+            <!-- Paso 1: El humano -->
+            <div class="zoom-step" id="zoom-human">
+              <div class="zoom-label">YOU</div>
+              <div class="zoom-value">1.70 m</div>
+              <p>Average human height. To the left: smaller things.
+              To the right: everything is bigger. You feel significant.
+              You are about to stop feeling that way.</p>
+            </div>
+
+            <!-- Paso 2: La Tierra -->
+            <div class="zoom-step" id="zoom-earth">
+              <div class="zoom-label">EARTH</div>
+              <div class="zoom-value">12,742 km</div>
+              <p>It would take 1,043,647 humans stacked to cover
+              the diameter. A commercial plane at 900 km/h would take
+              44 hours non-stop to circle it once.</p>
+            </div>
+
+            <!-- Paso 3: El Sol -->
+            <div class="zoom-step" id="zoom-sun">
+              <div class="zoom-label">THE SUN</div>
+              <div class="zoom-value">1,392,700 km</div>
+              <p>109 Earths fit inside it. The same plane would take
+              202 days non-stop to complete one orbit around the Sun.
+              And the Sun is an average star.</p>
+            </div>
+
+            <!-- Paso 4: UY Scuti -->
+            <div class="zoom-step" id="zoom-uyscuti">
+              <div class="zoom-label">UY SCUTI</div>
+              <div class="zoom-value">1,700 × the Sun</div>
+              <p>A hypergiant. 185,300 Earths fit inside it. Our entire
+              solar system would fit inside it with room to spare.
+              To fly around it at 900 km/h: 1,146 years.</p>
+              <img src="assets/images/uy-scuti.jpg"
+                  alt="Size comparison — Sun vs UY Scuti"
+                  class="section-img expandable-img"
+                  data-caption="UY Scuti vs our Solar System">
+            </div>
+
+            <!-- Comparador interactivo de escala -->
+            <!-- scale-slider.js lo hace funcional -->
+            <div class="scale-comparator">
+              <p class="label">Interactive Scale Comparator</p>
+              <div class="comparator-track">
+                <div class="comparator-labels">
+                  <span>You</span>
+                  <span>Earth</span>
+                  <span>Sun</span>
+                  <span>UY Scuti</span>
+                  <span>Milky Way</span>
+                </div>
+                <div class="comparator-bar">
+                  <div class="comparator-fill" id="comparator-fill"></div>
+                  <div class="comparator-marker" id="comparator-marker">
+                    <span class="marker-label" id="marker-label">YOU</span>
+                  </div>
+                </div>
+                <input type="range"
+                      id="scale-slider"
+                      min="0" max="4" step="1"
+                      value="0"
+                      aria-label="Scale comparator">
+              </div>
+              <div class="comparator-info" id="comparator-info">
+                <!-- JS actualiza este contenido según el slider -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 2: THE NUMBERS ==================== -->
+        <section id="the-numbers" class="section dark-section">
+          <div class="content">
+            <h2>The Numbers</h2>
+
+            <!-- Definición de año luz -->
+            <div class="definition-block">
+              <p class="label">What is a Light-Year?</p>
+              <p>A unit of distance — not time. The total distance light
+              travels in one Earth year at 300,000 km/s.</p>
+              <!-- Contador animado: 0 → 9,460,730,472,580 -->
+              <div class="big-number-block">
+                <span class="big-number" id="lightyear-counter">0</span>
+                <span class="big-number-unit">km per light-year</span>
+              </div>
+            </div>
+
+            <!-- Tabla de distancias en años-avión -->
+            <div class="distance-table">
+              <p class="label">Time to travel at 900 km/h (commercial plane)</p>
+
+              <div class="distance-row" data-years="44">
+                <span class="distance-dest">Around the Earth</span>
+                <span class="distance-time">
+                  <span class="distance-counter">0</span> hours
+                </span>
+              </div>
+
+              <div class="distance-row" data-years="4855">
+                <span class="distance-dest">Around the Sun</span>
+                <span class="distance-time">
+                  <span class="distance-counter">0</span> hours
+                  <span class="distance-sub">(202 days)</span>
+                </span>
+              </div>
+
+              <div class="distance-row" data-years="1146">
+                <span class="distance-dest">Around UY Scuti</span>
+                <span class="distance-time">
+                  <span class="distance-counter">0</span> years
+                </span>
+              </div>
+
+              <div class="distance-row" data-years="1199169">
+                <span class="distance-dest">Across one light-year</span>
+                <span class="distance-time">
+                  <span class="distance-counter">0</span> years
+                </span>
+              </div>
+
+              <div class="distance-row highlight-row" data-years="7195026275565">
+                <span class="distance-dest">Across IC 1101</span>
+                <span class="distance-time">
+                  <span class="distance-counter">0</span> years
+                </span>
+              </div>
+
+            </div>
+
+            <!-- Imagen de IC 1101 comparada con la Vía Láctea -->
+            <div class="galaxy-comparison">
+              <p class="label">Scale comparison — Milky Way vs IC 1101</p>
+              <canvas id="scale-comparison-canvas"></canvas>
+              <img src="assets/images/ic1101.jpg"
+                  alt="IC 1101 compared to the Milky Way"
+                  class="section-img expandable-img"
+                  data-caption="IC 1101 — 6 million light-years wide">
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 3: TRANSITION ==================== -->
+        <!-- Sección minimalista — solo texto, impacto máximo -->
+        <section id="transition" class="section transparent-section transition-section">
+          <div class="transition-text">
+            <!-- Cada línea aparece con efecto typewriter -->
+            <p class="typewriter-line" id="tw-line-1">
+              Size is only one dimension of insignificance.
+            </p>
+            <p class="typewriter-line" id="tw-line-2">
+              What if we measured our place in the universe
+            </p>
+            <p class="typewriter-line" id="tw-line-3">
+              in terms of <em>power</em>?
+            </p>
+          </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 4: KARDASHEV ==================== -->
+        <section id="kardashev" class="section dark-section">
+          <div class="content">
+            <h2>The Kardashev Scale</h2>
+
+            <p>In 1964, Soviet astronomer Nikolai Kardashev proposed
+            a framework to classify civilizations based on their energy
+            consumption. Think of it like levels in a video game.</p>
+
+            <!-- Progress bar interactiva — kardashev.js la controla -->
+            <div class="kardashev-bar-container">
+              <p class="label">Civilization Energy Level</p>
+
+              <div class="kardashev-track">
+                <!-- Segmentos del 0 al VI -->
+                <div class="k-segment" data-type="0">
+                  <div class="k-fill"></div>
+                  <span class="k-label">0</span>
+                </div>
+                <div class="k-segment" data-type="1">
+                  <div class="k-fill"></div>
+                  <span class="k-label">I</span>
+                </div>
+                <div class="k-segment" data-type="2">
+                  <div class="k-fill"></div>
+                  <span class="k-label">II</span>
+                </div>
+                <div class="k-segment" data-type="3">
+                  <div class="k-fill"></div>
+                  <span class="k-label">III</span>
+                </div>
+                <div class="k-segment" data-type="4">
+                  <div class="k-fill"></div>
+                  <span class="k-label">IV</span>
+                </div>
+                <div class="k-segment" data-type="5">
+                  <div class="k-fill"></div>
+                  <span class="k-label">V</span>
+                </div>
+                <div class="k-segment" data-type="6">
+                  <div class="k-fill"></div>
+                  <span class="k-label">VI</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cards de cada tipo -->
+            <div class="k-cards">
+
+              <div class="k-card" data-type="1">
+                <span class="k-card-type">Type I</span>
+                <h3>Planetary Civilization</h3>
+                <p>Controls all energy of its home planet — wind,
+                water, geothermal. Imagine massive structures over
+                volcanoes extracting energy from the planet itself.</p>
+              </div>
+
+              <div class="k-card" data-type="2">
+                <span class="k-card-type">Type II</span>
+                <h3>Stellar Civilization</h3>
+                <p>Harnesses the full energy of its star. The leading
+                concept: a Dyson Sphere — a megastructure surrounding
+                the star to capture all its output.</p>
+                <img src="assets/images/dyson-sphere.jpg"
+                    alt="Dyson Sphere concept art"
+                    class="section-img expandable-img"
+                    data-caption="Dyson Sphere — Freeman Dyson, 1960">
+              </div>
+
+              <div class="k-card" data-type="3">
+                <span class="k-card-type">Type III</span>
+                <h3>Galactic Civilization</h3>
+                <p>Controls the energy of an entire galaxy — every
+                star, every system. At this point, we are describing
+                something that could mathematically already exist.</p>
+                <img src="assets/images/milky-way.jpg"
+                    alt="The Milky Way galaxy"
+                    class="section-img expandable-img"
+                    data-caption="The Milky Way — our galaxy">
+              </div>
+
+              <div class="k-card k-card-dark" data-type="4">
+                <span class="k-card-type">Types IV — V</span>
+                <h3>Universal / Multiversal</h3>
+                <p>Controls the energy of the universe or multiverse.
+                Incomprehensible by current human cognition. The math
+                allows it. The universe is old enough for it.</p>
+              </div>
+
+              <div class="k-card k-card-darkest" data-type="6">
+                <span class="k-card-type">Type VI</span>
+                <h3>Universe Creators</h3>
+                <p>Capable of creating universes. What if the Big Bang
+                was an experiment? What if our 13.8 billion years of
+                history is simply their laboratory result?</p>
+              </div>
+
+            </div>
+
+            <!-- Dato de la humanidad en 0.73 -->
+            <div class="humanity-status">
+              <p class="label">Where are we?</p>
+              <p>Humanity sits at approximately <strong>0.73</strong>.
+              We still depend on fossil fuels. We fight wars over oil
+              and water — resources a Type I would consider irrelevant.
+              At our current growth rate, we could reach Type I in
+              100 to 200 years. That is, if... we survive.</p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 5: THE ANOMALIES ==================== -->
+        <section id="anomalies" class="section transparent-section">
+          <div class="content">
+            <h2>Things That Should Not Exist</h2>
+
+            <p>Before these, we need the Cosmological Principle:
+            the universe is homogeneous and isotropic at large scales.
+            The same laws everywhere. No exceptions.</p>
+            <p>Except these.</p>
+
+            <!-- TON 618 -->
+            <div class="anomaly-block" id="anomaly-ton">
+              <div class="anomaly-header">
+                <span class="anomaly-tag">ULTRAMASSIVE BLACK HOLE</span>
+                <h3>TON 618</h3>
+              </div>
+              <p>66 billion solar masses. If our Sun were a grain of
+              sand, TON 618 would be a sphere 1.5 km in diameter.
+              If placed at the center of our solar system, it would
+              consume every planet beyond Neptune.</p>
+              <!-- Canvas donde se visualiza TON 618 como círculo
+                  que crece al hacer scroll -->
+              <div class="ton-visual">
+                <canvas id="ton618-canvas"></canvas>
+                <div class="ton-label">
+                  <span class="ton-milkyway">Milky Way = 25cm circle</span>
+                  <span class="ton-size">TON 618 = 44mm within it</span>
+                </div>
+              </div>
+              <img src="assets/images/ton618.jpg"
+                  alt="TON 618 — ultramassive black hole"
+                  class="section-img expandable-img"
+                  data-caption="TON 618 — 66 billion solar masses">
+            </div>
+
+            <!-- Hercules-Corona Borealis Great Wall -->
+            <div class="anomaly-block" id="anomaly-wall">
+              <div class="anomaly-header">
+                <span class="anomaly-tag">LARGEST KNOWN STRUCTURE</span>
+                <h3>Hercules-Corona Borealis Great Wall</h3>
+              </div>
+              <p>10 billion light-years across — roughly 10% of the
+              entire observable universe. According to the Cosmological
+              Principle, it should not exist. It does.</p>
+              <img src="assets/images/great-wall.jpg"
+                  alt="Hercules-Corona Borealis Great Wall"
+                  class="section-img expandable-img"
+                  data-caption="The Great Wall — 10 billion light-years">
+            </div>
+
+            <!-- Boötes Void -->
+            <div class="anomaly-block" id="anomaly-void">
+              <div class="anomaly-header">
+                <span class="anomaly-tag">330 MILLION LIGHT-YEARS OF NOTHING</span>
+                <h3>The Boötes Void</h3>
+              </div>
+              <p>Imagine a vast forest seen from above — dense with
+              trees in every direction. But one circular area has no
+              trees, just bare ground, while the forest continues around
+              it. There should be ~2,000 galaxies. There are 60.</p>
+              <!-- Canvas animado del void — campo de puntos
+                  con zona central vacía que pulsa -->
+              <canvas id="void-canvas"></canvas>
+              <img src="assets/images/bootes-void.jpg"
+                  alt="The Boötes Void in the galaxy map"
+                  class="section-img expandable-img"
+                  data-caption="The Boötes Void — 330 million light-years of almost nothing">
+            </div>
+
+            <!-- Conclusión de anomalías -->
+            <p class="anomaly-conclusion">TON 618, the Great Wall, and
+            the Boötes Void share one uncomfortable truth: we do not
+            fully understand how our own universe works.</p>
+
+          </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 6: DARK UNIVERSE ==================== -->
+        <section id="dark-universe" class="section dark-section">
+          <div class="content">
+            <h2>The 5%</h2>
+
+            <p>Everything we have discussed — every star, every planet,
+            every black hole, every galaxy — represents only 5% of the
+            total content of the universe.</p>
+
+            <!-- Gráfica circular animada — dark-chart.js la controla -->
+            <!-- Se construye al hacer scroll: primero el 68%, luego
+                el 27%, por último el 5% se ilumina -->
+            <div class="dark-chart-container">
+              <canvas id="dark-chart"></canvas>
+              <div class="dark-legend">
+
+                <div class="legend-item" id="legend-energy">
+                  <div class="legend-dot" style="background:#7b5ea7"></div>
+                  <div class="legend-text">
+                    <span class="legend-percent">68%</span>
+                    <span class="legend-name">Dark Energy</span>
+                    <span class="legend-desc">Accelerating the expansion
+                    of the universe. We cannot detect it directly.
+                    We know it exists because of what it does.</span>
+                  </div>
+                </div>
+
+                <div class="legend-item" id="legend-matter">
+                  <div class="legend-dot" style="background:#3d3355"></div>
+                  <div class="legend-text">
+                    <span class="legend-percent">27%</span>
+                    <span class="legend-name">Dark Matter</span>
+                    <span class="legend-desc">The invisible gravitational
+                    glue holding galaxies together. Undetectable by
+                    any telescope we have.</span>
+                  </div>
+                </div>
+
+                <div class="legend-item" id="legend-normal">
+                  <div class="legend-dot" style="background:#c8a96e"></div>
+                  <div class="legend-text">
+                    <span class="legend-percent">5%</span>
+                    <span class="legend-name">Everything else</span>
+                    <span class="legend-desc">Every star. Every planet.
+                    Every black hole. Every galaxy. Every atom you
+                    have ever seen or touched. All of it. 5%.</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 7: BEYOND THE HORIZON ==================== -->
+        <section id="beyond" class="section transparent-section">
+          <div class="content">
+            <h2>Beyond the Horizon</h2>
+
+            <!-- Canvas del radar del universo observable -->
+            <!-- Ondas que se expanden desde el centro -->
+            <canvas id="radar-canvas"></canvas>
+
+            <p>The observable universe is not the entire universe.
+            It is only what we can see — the light that has reached
+            us in 13.8 billion years. Beyond that boundary, space
+            continues. We will never know what is there.</p>
+
+            <p>Some regions are moving away from us faster than light
+            can travel — not breaking the speed limit, but because
+            space itself is expanding. Those regions are gone forever.
+            Unreachable. Invisible. Unknown.</p>
+
+            <p>Consider this: the stars you see tonight may already
+            be dead. What you see is not the present — it is the past,
+            preserved in light traveling across billions of years to
+            reach your eyes.</p>
+
+            <div class="subsection">
+              <p class="label">The Multiverse</p>
+              <p>If our universe exists, why only one? Eternal inflation
+              suggests our universe is one bubble among infinite others,
+              each with different physical laws. A Type VI civilization
+              could trigger a Big Bang. Our entire history — an
+              experiment running in their laboratory.</p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 8: CLOSING ==================== -->
+        <section id="closing" class="section transparent-section">
+          <div class="closing-content">
+
+            <!-- Cadena de escala — cada elemento se hace más pequeño -->
+            <div class="scale-chain">
+              <span class="chain-item chain-nothing" data-scale="8">
+                nothing measurable
+              </span>
+              <span class="chain-arrow">←</span>
+              <span class="chain-item" data-scale="7">Observable Universe</span>
+              <span class="chain-arrow">←</span>
+              <span class="chain-item" data-scale="6">IC 1101</span>
+              <span class="chain-arrow">←</span>
+              <span class="chain-item" data-scale="5">Milky Way</span>
+              <span class="chain-arrow">←</span>
+              <span class="chain-item" data-scale="4">UY Scuti</span>
+              <span class="chain-arrow">←</span>
+              <span class="chain-item" data-scale="3">Sun</span>
+              <span class="chain-arrow">←</span>
+              <span class="chain-item" data-scale="2">Earth</span>
+              <span class="chain-arrow">←</span>
+              <span class="chain-item" data-scale="1">You</span>
+            </div>
+
+            <!-- La frase central del cierre -->
+            <div class="typo-statement">
+              <p class="typo-pre">We are not a chapter.</p>
+              <p class="typo-pre">We are not a paragraph.</p>
+              <p class="typo-pre">We are not even a word.</p>
+              <!-- Aquí el efecto typo: "We Are a Typo" aparece
+                  y luego el cursor de Word lo subraya en rojo -->
+              <div class="typo-final" id="typo-final">
+                <span id="typo-text">We are a </span>
+                <span id="typo-word" class="typo-highlight">Typo</span>
+                <!-- Subrayado rojo de corrección ortográfica -->
+                <div class="typo-underline" id="typo-underline"></div>
+              </div>
+            </div>
+
+            <!-- Citas -->
+            <div class="closing-quotes">
+              <div class="closing-quote-block" id="quote-tyson">
+                <img src="assets/images/tyson.jpg"
+                    alt="Neil deGrasse Tyson"
+                    class="quote-portrait expandable-img"
+                    data-caption="Neil deGrasse Tyson — Astrophysicist">
+                <blockquote class="closing-quote">
+                  <p>"The universe is under no obligation
+                  to make sense to you."</p>
+                  <cite>— Neil deGrasse Tyson</cite>
+                </blockquote>
+              </div>
+
+              <div class="closing-quote-block" id="quote-lovecraft">
+                <img src="assets/images/lovecraft.jpg"
+                    alt="H. P. Lovecraft"
+                    class="quote-portrait expandable-img"
+                    data-caption="H. P. Lovecraft — Author, 1890-1937">
+                <blockquote class="closing-quote">
+                  <p>"The most merciful thing in the world, I think,
+                  is the inability of the human mind to correlate all
+                  its contents. We live on a placid island of ignorance
+                  in the midst of black seas of infinity, and it was
+                  not meant that we should voyage far."</p>
+                  <cite>— H. P. Lovecraft</cite>
+                </blockquote>
+              </div>
+            </div>
+
+            <!-- Línea final -->
+            <p class="final-line" id="final-line">
+              And the universe does not even know we are here.
+            </p>
+
+          </div>
+          <div id="fade-overlay"></div>
+        </section>
+
+        <!-- ==================== MODAL ==================== -->
+        <div id="img-modal" class="img-modal">
+          <div class="modal-overlay"></div>
+          <div class="modal-content">
+            <img id="modal-img" src="" alt="">
+            <p id="modal-caption"></p>
+            <button id="modal-close">✕ close</button>
+          </div>
+        </div>
+
+    </div><!-- fin main-container -->
+      
+      
+  <!-- Scripts — orden importante -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+
+  <!-- Módulos interactivos — antes del script principal -->
+  <script src="js/scale-slider.js"></script>
+  <script src="js/kardashev.js"></script>
+  <script src="js/dark-chart.js"></script>
+
+  <!-- Script principal -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>
