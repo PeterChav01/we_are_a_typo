@@ -1469,13 +1469,3 @@ html {
   max-width: 95vw;
 }
 
-#scale-comparison-canvas {
-  width: 100%;
-  max-width: 900px;
-  height: 160px;
-  display: block;
-  margin: 0.5rem 0 1.5rem;
-  border-radius: 6px;
-  background: rgba(2,0,8,0.9);  /* fondo visible aunque canvas esté vacío */
-  border: 1px solid rgba(200,169,110,0.15);
-}

@@ -34,7 +34,7 @@ const scaleData = [
     label:    'THE SUN',
     size:     '1,392,700 km diameter',
     color:    '#f0c040',
-    fact:     '109 Earths fit inside it. 1.3 million Earths fit in its volume. A plane takes 202 days non-stop to orbit it once.',
+    fact:     '109 Earths as diameter. 1.3 million Earths fit in its volume. A plane takes 202 days non-stop to orbit it once.',
     plane:    '202 days by plane',
     emoji:    '☀️'
   },
@@ -42,7 +42,7 @@ const scaleData = [
     label:    'UY SCUTI',
     size:     '2,376,562,800 km diameter',
     color:    '#e05c5c',
-    fact:     '1,700 Suns fit inside it. 185,300 Earths. Our entire solar system fits inside it. A plane takes 1,146 years to circle it.',
+    fact:     '1,700 Suns as diameter. 5 billion Suns fit in its volume. Our entire solar system fits inside it. A plane takes 1,146 years to circle it.',
     plane:    '1,146 years by plane',
     emoji:    '🔴'
   },
